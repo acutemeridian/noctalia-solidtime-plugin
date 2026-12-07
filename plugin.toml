@@ -1,0 +1,84 @@
+id = "acutemeridian/solidtime"
+name = "Solidtime"
+version = "0.1.0"
+plugin_api = 47
+author = "acutemeridian"
+license = "MIT"
+description = "Track your active Solidtime timer in the Noctalia bar with quick pause, resume, and recent entry switching."
+
+[[setting]]
+key = "api_url"
+type = "string"
+label_key = "settings.api_url.label"
+description_key = "settings.api_url.description"
+default = "https://app.solidtime.io"
+
+[[setting]]
+key = "api_token"
+type = "string"
+secret = true
+label_key = "settings.api_token.label"
+description_key = "settings.api_token.description"
+default = ""
+
+[[setting]]
+key = "organization_id"
+type = "string"
+advanced = true
+label_key = "settings.organization_id.label"
+description_key = "settings.organization_id.description"
+default = ""
+
+[[setting]]
+key = "poll_interval"
+type = "int"
+label_key = "settings.poll_interval.label"
+description_key = "settings.poll_interval.description"
+default = 15
+min = 5
+max = 300
+step = 5
+
+[[setting]]
+key = "click_action"
+type = "select"
+label_key = "settings.click_action.label"
+description_key = "settings.click_action.description"
+default = "toggle_panel"
+options = [
+  { value = "toggle_panel", label_key = "settings.click_action.options.toggle_panel" },
+  { value = "toggle_timer", label_key = "settings.click_action.options.toggle_timer" },
+]
+
+[[setting]]
+key = "show_description"
+type = "bool"
+label_key = "settings.show_description.label"
+description_key = "settings.show_description.description"
+default = true
+
+[[setting]]
+key = "max_label_length"
+type = "int"
+label_key = "settings.max_label_length.label"
+description_key = "settings.max_label_length.description"
+default = 24
+min = 8
+max = 80
+step = 2
+
+[[service]]
+id = "service"
+entry = "service.luau"
+
+[[widget]]
+id = "bar"
+entry = "widget.luau"
+
+[[panel]]
+id = "panel"
+entry = "panel.luau"
+width = 400
+height = 520
+dismiss_on_outside_click = true
+keyboard_focus = "on_demand"
