@@ -1,6 +1,6 @@
 id = "acutemeridian/solidtime"
 name = "Solidtime"
-version = "0.1.0"
+version = "0.2.0"
 plugin_api = 47
 author = "acutemeridian"
 license = "MIT"
@@ -66,6 +66,13 @@ default = 24
 min = 8
 max = 80
 step = 2
+
+[[setting]]
+key = "hide_when_idle"
+type = "bool"
+label_key = "settings.hide_when_idle.label"
+description_key = "settings.hide_when_idle.description"
+default = false
 
 [[service]]
 id = "service"

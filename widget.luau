@@ -9,6 +9,7 @@ local cfg = {
 	clickAction = "toggle_panel",
 	showDescription = true,
 	maxLabelLength = 24,
+	hideWhenIdle = false,
 }
 
 local snapshot = stateUtil.readSnapshot()
@@ -19,6 +20,7 @@ local function readConfig()
 	cfg.showDescription = (showDesc == nil) and true or (showDesc == true)
 	local maxLen = tonumber(noctalia.getConfig("max_label_length")) or 24
 	cfg.maxLabelLength = math.max(8, math.min(80, math.floor(maxLen)))
+	cfg.hideWhenIdle = noctalia.getConfig("hide_when_idle") == true
 end
 
 local function buildHintText(): string
@@ -31,6 +33,11 @@ end
 local function renderWidget()
 	local vertical = barWidget.isVertical()
 	local status = snapshot.status or "idle"
+	local shouldHide = cfg.hideWhenIdle and status == "idle"
+	barWidget.setVisible(not shouldHide)
+	if shouldHide then
+		return
+	end
 
 	if status == "setup" then
 		barWidget.setGlyph("key")

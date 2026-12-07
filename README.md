@@ -50,6 +50,7 @@ Open **Noctalia Settings → Plugins → Solidtime** (or click the widget while 
 | **Left-Click Action** | `Open Timer Panel` | Choose `Open Timer Panel` or `Pause / Resume Timer` (right-click does the opposite). |
 | **Show Task Label** | `true` | Show the task description or project name beside the elapsed clock. |
 | **Max Task Label Length** | `24` | Character limit before truncating the bar label. |
+| **Hide When Idle** | `false` | Hide the bar widget when no timer is running or paused. |
 
 ## Hyprland Keybinds (IPC)
 
